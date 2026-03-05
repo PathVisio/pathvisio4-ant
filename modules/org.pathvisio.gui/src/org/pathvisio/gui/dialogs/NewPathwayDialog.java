@@ -83,7 +83,7 @@ public class NewPathwayDialog extends OkCancelDialog {
 		titleField = new JTextField();
 		organismComboBox = new PermissiveComboBox(Organism.latinNamesArray());
 		organismComboBox.setSelectedItem("Homo sapiens");
-		descriptionArea = new JTextArea();
+		descriptionArea = new JTextArea("Add description here");
 		descriptionArea.setFont(new JLabel().getFont());// UI Design default font
 
 		GridBagConstraints c = new GridBagConstraints();
@@ -116,7 +116,10 @@ public class NewPathwayDialog extends OkCancelDialog {
 		} else {
 			super.okPressed();
 			swingEngine.getEngine().getActivePathwayModel().getPathway().setTitle(titleField.getText());
-			swingEngine.getEngine().getActivePathwayModel().getPathway().setDescription(descriptionArea.getText());
+			//swingEngine.getEngine().getActivePathwayModel().getPathway().setDescription(descriptionArea.getText());
+			//fix for null description:
+			String desc = descriptionArea.getText();
+            swingEngine.getEngine().getActivePathwayModel().getPathway().setDescription(desc.equals("Add description here")? "":desc);
 			String itemSelectedFromDropDown = (String) organismComboBox.getSelectedItem();
 			if (itemSelectedFromDropDown != null)
 				swingEngine.getEngine().getActivePathwayModel().getPathway().setOrganism(itemSelectedFromDropDown);
