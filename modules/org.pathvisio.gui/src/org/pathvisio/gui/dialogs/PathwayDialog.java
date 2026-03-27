@@ -115,8 +115,10 @@ public class PathwayDialog extends PathwayElementDialog {
 		if (itemSelectedFromDropDown != null) {
 			swingEngine.getEngine().getActivePathwayModel().getPathway().setOrganism(itemSelectedFromDropDown);
 		}
-		swingEngine.getEngine().getActivePathwayModel().getPathway().setDescription(descriptionArea.getText());
-
+		//swingEngine.getEngine().getActivePathwayModel().getPathway().setDescription(descriptionArea.getText());
+        //fix for null description:
+		String desc = descriptionArea.getText();
+        swingEngine.getEngine().getActivePathwayModel().getPathway().setDescription(desc.equals("Add description here")? "":desc);
 		String newId = idText.getText().trim();
 		DataSource newDs = (DataSource) dsm.getSelectedItem();
 		// ========================================
@@ -179,8 +181,11 @@ public class PathwayDialog extends PathwayElementDialog {
 		titleField.setText(swingEngine.getEngine().getActivePathwayModel().getPathway().getTitle());
 		organismComboBox = new PermissiveComboBox(Organism.latinNamesArray());
 		organismComboBox.setSelectedItem(swingEngine.getEngine().getActivePathwayModel().getPathway().getOrganism());
-		descriptionArea = new JTextArea(swingEngine.getEngine().getActivePathwayModel().getPathway().getDescription());
-		descriptionArea.setFont(new JLabel().getFont());// UI Design default font
+		//descriptionArea = new JTextArea(swingEngine.getEngine().getActivePathwayModel().getPathway().getDescription()); // faulty
+		//fix:
+		String description = swingEngine.getEngine().getActivePathwayModel().getPathway().getDescription();
+		descriptionArea = new JTextArea(description == null || description.trim().isEmpty() ? "Add description here" : description);
+	    descriptionArea.setFont(new JLabel().getFont());// UI Design default font
 
 		GridBagConstraints c = new GridBagConstraints();
 		c.anchor = GridBagConstraints.FIRST_LINE_START;

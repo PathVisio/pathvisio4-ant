@@ -196,6 +196,8 @@ public class PathwayTableModel extends AbstractTableModel
 		if (columnIndex != 0) {
 			PropertyView p = getPropertyAt(rowIndex);
 			p.setValue(aValue);
+			  p.refreshValue();//refreshing cached value
+			  fireTableCellUpdated(rowIndex, columnIndex); // Fix: add this line to notify the table that the cell value has changed
 		}
 		swingEngine.getEngine().getActiveVPathwayModel().redraw();
 	}
